@@ -1,0 +1,48 @@
+
+{% block _car_images_widget %}
+    <div class="mb-3">
+        <label class="form-label fw-bold mb-1">Galerie d'images</label>
+        <p class="text-secondary small mb-3">Ajoutez des photographies supplémentaires de la voiture.</p>
+
+       
+            {{ form_widget(form) }}
+        </div>
+
+     
+        <input type="hidden" id="widgets-counter" value="{{ form|length }}">
+
+        <button type="button" id="add-image" class="btn btn-outline-primary btn-sm px-3 py-2 fw-semibold">
+            <i class="bi bi-plus-lg me-1"></i>Ajouter une image
+        </button>
+    </div>
+{% endblock %}
+
+
+{% block _car_images_entry_row %}
+    {{ form_widget(form) }}
+{% endblock %}
+
+{% block _car_images_entry_widget %}
+    <div class="bg-body-tertiary border rounded-3 p-3 position-relative form-group" id="block_{{ id }}">
+        <div class="row g-2 align-items-start">
+            <div class="col-12 col-md-5">
+                <label class="form-label small fw-semibold mb-1" for="{{ form.url.vars.id }}">Lien de l'image (URL)</label>
+                {{ form_widget(form.url, {'attr': {'class': 'form-control form-control-sm rounded-2', 'placeholder': 'https://exemple.com/photo.jpg'}}) }}
+                {{ form_errors(form.url) }}
+            </div>
+            <div class="col-12 col-md-5">
+                <label class="form-label small fw-semibold mb-1" for="{{ form.caption.vars.id }}">Légende</label>
+                {{ form_widget(form.caption, {'attr': {'class': 'form-control form-control-sm rounded-2', 'placeholder': 'Ex : Intérieur, tableau de bord'}}) }}
+                {{ form_errors(form.caption) }}
+            </div>
+            <div class="col-12 col-md-2 d-flex flex-column justify-content-end pt-md-4">
+                <button type="button"
+                        class="btn btn-outline-danger btn-sm w-100 fw-semibold"
+                        data-action="delete"
+                        data-target="#block_{{ id }}">
+                    Supprimer
+                </button>
+            </div>
+        </div>
+    </div>
+{% endblock %}

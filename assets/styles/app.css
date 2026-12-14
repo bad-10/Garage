@@ -1,0 +1,158 @@
+/* ---------- Palette ---------- */
+:root,
+[data-bs-theme="dark"] {
+    --garage-black: #101010;
+    --garage-graphite: #1b1b1d;
+    --garage-red: #d90429;
+    --garage-red-dark: #a80320;
+    --garage-steel: #9a9aa2;
+
+    --bs-body-bg: var(--garage-black);
+    --bs-body-color: #f2f2f2;
+    --bs-body-font-family: 'DM Sans', system-ui, sans-serif;
+    --bs-tertiary-bg: var(--garage-graphite);
+    --bs-tertiary-bg-rgb: 27, 27, 29;
+    --bs-secondary-color: var(--garage-steel);
+    --bs-border-color: #2c2c30;
+    --bs-primary: #d90429;
+    --bs-primary-rgb: 217, 4, 41;
+    --bs-link-color: #ff4d6a;
+    --bs-link-hover-color: #ff7a8f;
+}
+
+/* ---------- Titres ---------- */
+h1, h2, h3, h4, h5, h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+
+/* ---------- Formes anguleuses (remplace les arrondis Bootstrap) ---------- */
+.rounded-pill { border-radius: 3px !important; }
+.rounded-4    { border-radius: 6px !important; }
+.rounded-3    { border-radius: 4px !important; }
+
+/* ---------- Boutons ---------- */
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--garage-red);
+    --bs-btn-border-color: var(--garage-red);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--garage-red-dark);
+    --bs-btn-hover-border-color: var(--garage-red-dark);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--garage-red-dark);
+    --bs-btn-active-border-color: var(--garage-red-dark);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--garage-red);
+    --bs-btn-border-color: var(--garage-red);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--garage-red);
+    --bs-btn-hover-border-color: var(--garage-red);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--garage-red-dark);
+    --bs-btn-active-border-color: var(--garage-red-dark);
+}
+
+/* ---------- Formulaires ---------- */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--garage-red);
+    box-shadow: 0 0 0 .2rem rgba(217, 4, 41, .25);
+}
+
+/* ---------- Navigation ---------- */
+.garage-nav {
+    background: #000;
+    border-bottom: 2px solid var(--garage-red);
+}
+
+.garage-nav .navbar-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+    letter-spacing: .03em;
+    color: #fff;
+}
+
+.garage-nav .nav-link {
+    color: #d4d4d8;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+}
+
+.garage-nav .nav-link:hover,
+.garage-nav .nav-link.active {
+    color: #fff;
+    border-bottom-color: var(--garage-red);
+}
+
+/* ---------- Accueil : image plein écran ---------- */
+.hero-garage {
+    min-height: calc(100vh - 78px);
+    min-height: calc(100svh - 78px);
+    background-color: var(--garage-black);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 12vh;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    line-height: .92;
+    text-transform: uppercase;
+    letter-spacing: -.005em;
+    max-width: 12ch;
+}
+
+.hero-content {
+    animation: hero-in .8s ease-out both;
+}
+
+@keyframes hero-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-content { animation: none; }
+}
+
+/* ---------- Cartes de voitures ---------- */
+.card {
+    --bs-card-bg: var(--garage-graphite);
+}
+
+.car-card {
+    border: 1px solid var(--bs-border-color) !important;
+    transition: border-color .2s ease;
+}
+
+.car-card:hover {
+    border-color: var(--garage-red) !important;
+}
+
+.car-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+/* ---------- Points forts (page d'accueil) ---------- */
+.feature {
+    border-left: 3px solid var(--garage-red);
+    padding-left: 1rem;
+}
+
+/* ---------- Pied de page ---------- */
+footer {
+    background: #000 !important;
+    border-top: 2px solid var(--garage-red) !important;
+}
+

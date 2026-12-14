@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ car.brand }} {{ car.model }}{% endblock %}
+
+{% form_theme myForm 'bootstrap_5_layout.html.twig' 'car/_collection.html.twig' %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+
+            <div class="mb-4">
+                <a href="{{ path('cars_show', {'slug': car.slug}) }}" class="text-secondary text-decoration-none small fw-semibold">
+                    <i class="bi bi-arrow-left me-1"></i>Retour à la fiche
+                </a>
+            </div>
+
+            <div class="card rounded-4 p-4 p-md-5">
+                <div class="pb-3 mb-4 border-bottom">
+                    <h1 class="display-6 fw-bold mb-1">Modifier {{ car.brand }} {{ car.model }}</h1>
+                    <p class="text-secondary small mb-0">Changez les informations puis enregistrez.</p>
+                </div>
+
+                {{ form_start(myForm, {'attr': {'novalidate': 'novalidate'}}) }}
+
+                    <div class="d-flex flex-column gap-3 mb-4">
+                        {% for field in myForm %}
+                            {{ form_row(field) }}
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-flex flex-column flex-sm-row justify-content-end align-items-center gap-2 pt-4 border-top">
+                        <a href="{{ path('cars_show', {'slug': car.slug}) }}" class="btn btn-outline-light px-4 py-2">Annuler</a>
+                        <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold">
+                            Enregistrer les modifications
+                        </button>
+                    </div>
+
+                {{ form_end(myForm) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('voiture') }}
+{% endblock %}

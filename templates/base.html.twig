@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Garage Ouanane - {% block title %}Bienvenue{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>">
+        {{ encore_entry_link_tags('app') }}
+        {% block stylesheets %}{% endblock %}
+    </head>
+    <body class="d-flex flex-column min-vh-100">
+        {% include "partials/header.html.twig" %}
+
+        {% for label, messages in app.flashes %}
+            <div class="container my-3">
+                <div class="alert alert-{{ label }}">
+                    {% for message in messages %}
+                        <p class="mb-0">{{ message | raw }}</p>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+
+        <main class="flex-grow-1">
+            {% block body %}{% endblock %}
+        </main>
+
+        {% include "partials/footer.html.twig" %}
+        {{ encore_entry_script_tags('app') }}
+        {% block javascripts %}{% endblock %}
+    </body>
+</html>

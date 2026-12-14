@@ -1,0 +1,139 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ car.brand }} {{ car.model }}{% endblock %}
+
+{% block body %}
+
+<div class="position-relative text-white py-5 mb-5 overflow-hidden"
+     style="background: linear-gradient(0deg, #101010 0%, rgba(0, 0, 0, .35) 60%), linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)), url('{{ car.coverImage }}') center/cover no-repeat; min-height: 420px;">
+    <div class="container h-100 d-flex flex-column justify-content-end py-4" style="min-height: 340px;">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge bg-primary px-3 py-2 rounded-pill fs-6 fw-bold">
+                {{ car.price|number_format(0, ',', ' ') }} €
+            </span>
+            <span class="badge bg-black bg-opacity-50 px-3 py-2 rounded-pill fs-6 text-white border border-light border-opacity-25">
+                {{ car.km|number_format(0, ',', ' ') }} km
+            </span>
+            <span class="badge bg-black bg-opacity-50 px-3 py-2 rounded-pill fs-6 text-white border border-light border-opacity-25">
+                {{ car.year }}
+            </span>
+        </div>
+        <h1 class="display-3 fw-bold mb-0 text-uppercase ">{{ car.brand }} {{ car.model }}</h1>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <a href="{{ path('cars_index') }}" class="text-secondary text-decoration-none small fw-semibold d-inline-block mb-4">
+        <i class="bi bi-arrow-left me-1"></i>Retour au showroom
+    </a>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+
+            {% if car.images|length > 0 %}
+                <div class="card rounded-4 overflow-hidden mb-5">
+                    <div id="carCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            {% for image in car.images %}
+                                <button type="button"
+                                        data-bs-target="#carCarousel"
+                                        data-bs-slide-to="{{ loop.index0 }}"
+                                        {% if loop.first %}class="active" aria-current="true"{% endif %}
+                                        aria-label="Photo {{ loop.index }}"></button>
+                            {% endfor %}
+                        </div>
+                        <div class="carousel-inner">
+                            {% for image in car.images %}
+                                <div class="carousel-item {% if loop.first %}active{% endif %}">
+                                    <img src="{{ image.url }}" class="d-block w-100" alt="{{ image.caption }}"
+                                         style="height: 480px; object-fit: cover;">
+                                    {% if image.caption %}
+                                        <div class="carousel-caption d-none d-md-block bg-black bg-opacity-75 rounded-3 p-2 px-3 mx-auto" style="max-width: 80%;">
+                                            <p class="mb-0 text-white">{{ image.caption }}</p>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                        {% if car.images|length > 1 %}
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Précédent</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Suivant</span>
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="card rounded-4 p-4 p-md-5 mb-4">
+                <h3 class="fw-bold mb-4 pb-2 border-bottom">Description</h3>
+                <div class="text-body lh-lg">{{ car.description|nl2br }}</div>
+            </div>
+
+        
+            {% if car.options %}
+                <div class="card rounded-4 p-4 p-md-5">
+                    <h3 class="fw-bold mb-4 pb-2 border-bottom">Options</h3>
+                    <div class="text-body lh-lg">{{ car.options|nl2br }}</div>
+                </div>
+            {% endif %}
+        </div>
+
+  
+        <div class="col-lg-4">
+            <div class="position-sticky" style="top: 6rem;">
+                <div class="card rounded-4 p-4">
+                    <div class="mb-3">
+                        <span class="car-price text-primary fs-1">{{ car.price|number_format(0, ',', ' ') }} €</span>
+                    </div>
+                    <h5 class="fw-bold mb-3">Fiche technique</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="d-flex justify-content-between py-2 border-bottom"><span class="text-secondary">Marque</span><strong>{{ car.brand }}</strong></li>
+                        <li class="d-flex justify-content-between py-2 border-bottom"><span class="text-secondary">Modèle</span><strong>{{ car.model }}</strong></li>
+                        <li class="d-flex justify-content-between py-2 border-bottom"><span class="text-secondary">Kilométrage</span><strong>{{ car.km|number_format(0, ',', ' ') }} km</strong></li>
+                        <li class="d-flex justify-content-between py-2 border-bottom"><span class="text-secondary">Propriétaire(s)</span><strong>{{ car.owners }}</strong></li>
+                        <li class="d-flex justify-content-between py-2 border-bottom"><span class="text-secondary">Cylindrée</span><strong>{{ car.engineSize|number_format(0, ',', ' ') }} cm³</strong></li>
+                        <li class="d-flex justify-content-between py-2 border-bottom"><span class="text-secondary">Puissance</span><strong>{{ car.power }} ch</strong></li>
+                        <li class="d-flex justify-content-between py-2 border-bottom"><span class="text-secondary">Carburant</span><strong>{{ car.fuel }}</strong></li>
+                        <li class="d-flex justify-content-between py-2 border-bottom"><span class="text-secondary">Mise en circulation</span><strong>{{ car.year }}</strong></li>
+                        <li class="d-flex justify-content-between py-2"><span class="text-secondary">Transmission</span><strong>{{ car.transmission }}</strong></li>
+                    </ul>
+                    <a href="{{ path('cars_edit', {'slug': car.slug}) }}" class="btn btn-outline-light w-100 mt-4">
+                        <i class="bi bi-pencil me-1"></i> Modifier cette voiture
+                    </a>
+                    <button type="button" class="btn btn-outline-danger w-100 mt-2" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                         <i class="bi bi-trash me-1"></i> Supprimer cette voiture
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Supprimer cette voiture ?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">
+                    Vous allez supprimer <strong>{{ car.brand }} {{ car.model }}</strong> ainsi que toutes ses images.
+                    Cette action est définitive.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Annuler</button>
+                <form method="post" action="{{ path('cars_delete', {'slug': car.slug}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ car.id) }}">
+                    <button type="submit" class="btn btn-danger">Supprimer définitivement</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

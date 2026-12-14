@@ -1,0 +1,13 @@
+import 'bootstrap/dist/js/bootstrap.bundle'
+import './styles/bootstrap.min.css'
+import 'bootstrap-icons/font/bootstrap-icons.css'
+import 'bootstrap/dist/js/bootstrap.bundle'
+import './styles/bootstrap.min.css'
+import 'bootstrap-icons/font/bootstrap-icons.css'
+import '@fontsource/barlow-condensed/600.css'
+import '@fontsource/barlow-condensed/700.css'
+import '@fontsource/dm-sans/400.css'
+import '@fontsource/dm-sans/500.css'
+import '@fontsource/dm-sans/700.css'
+import './styles/app.css';
+import './styles/app.css';

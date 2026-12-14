@@ -1,0 +1,29 @@
+<nav class="navbar navbar-expand-lg sticky-top py-3 garage-nav" data-bs-theme="dark">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ path('homepage') }}">
+            <i class="bi bi-car-front-fill text-primary"></i> Garage Ouanane
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            {% set currentRoute = app.request.attributes.get('_route') %}
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-2">
+                <li class="nav-item">
+                    <a class="nav-link px-3 fw-medium {{ currentRoute == 'homepage' ? 'active' : '' }}"
+                       href="{{ path('homepage') }}">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 fw-medium {{ currentRoute starts with 'cars_' and currentRoute != 'cars_create' ? 'active' : '' }}"
+                       href="{{ path('cars_index') }}">Vente</a>
+                </li>
+            </ul>
+
+            <a href="{{ path('cars_create') }}" class="btn btn-primary px-4 py-2 fw-medium">
+                <i class="bi bi-plus-lg me-1"></i> Ajouter une voiture
+            </a>
+        </div>
+    </div>
+</nav>

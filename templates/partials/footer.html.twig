@@ -1,0 +1,36 @@
+<footer class="mt-auto pt-5 pb-4 text-body">
+    <div class="container">
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-md-5">
+                <a class="text-decoration-none d-inline-flex align-items-center gap-2 mb-3 fs-3 fw-bold text-white" style="font-family: 'Barlow Condensed', sans-serif;" href="{{ path('homepage') }}">
+                    <i class="bi bi-car-front-fill text-primary"></i> Garage Ouanane
+                </a>
+                <p class="small text-secondary lh-base mb-0">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                </p>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <h6 class="fw-bold text-white mb-3 fs-5">Navigation</h6>
+                <ul class="list-unstyled small mb-0 d-flex flex-column gap-2">
+                    <li><a href="{{ path('homepage') }}" class="text-secondary text-decoration-none">Accueil</a></li>
+                    <li><a href="{{ path('cars_index') }}" class="text-secondary text-decoration-none">Vente</a></li>
+                    <li><a href="{{ path('cars_create') }}" class="text-secondary text-decoration-none">Ajouter une voiture</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <h6 class="fw-bold text-white mb-3 fs-5">Contact</h6>
+                <ul class="list-unstyled small mb-0 d-flex flex-column gap-2 text-secondary">
+                    <li><i class="bi bi-geo-alt text-primary me-2"></i>Rue de l'Europe 7800 Ath</li>
+                    <li><i class="bi bi-telephone text-primary me-2"></i>+32 000 00 00 00</li>
+                    <li><i class="bi bi-envelope text-primary me-2"></i>contact@garage-ouanane.be</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-top pt-4 small text-secondary text-center">
+            &copy; {{ "now"|date("Y") }} Garage Ouanane. Tous droits réservés.
+        </div>
+    </div>
+</footer>

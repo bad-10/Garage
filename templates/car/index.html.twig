@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vente · Notre showroom{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-end mb-4 pb-3 border-bottom">
+        <div>
+            <h1 class="display-5 fw-bold mb-1">Notre showroom</h1>
+            <p class="text-secondary mb-0">Toutes les voitures disponibles à la vente.</p>
+        </div>
+        <span class="badge bg-body-tertiary text-body border px-3 py-2 rounded-pill fs-6">
+            {{ cars|length }} {{ cars|length > 1 ? 'voitures' : 'voiture' }}
+        </span>
+    </div>
+
+    <div class="row g-4">
+        {% for car in cars %}
+            {% include 'car/_card.html.twig' %}
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <div class="p-5 bg-body-tertiary rounded-4 border">
+                    <i class="bi bi-car-front fs-1 text-secondary d-block mb-3"></i>
+                    <h3 class="fw-semibold">Aucune voiture disponible</h3>
+                    <p class="text-secondary">Le showroom est vide pour le moment.</p>
+                    <a href="{{ path('cars_create') }}" class="btn btn-primary px-4">Ajouter une voiture</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
